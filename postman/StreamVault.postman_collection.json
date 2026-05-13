@@ -1,0 +1,175 @@
+{
+  "info": {
+    "name": "StreamVault - Full API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TMDB",
+      "item": [
+        {
+          "name": "Validate API Key",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/authentication?api_key={{tmdb_key}}"
+          }
+        },
+        {
+          "name": "Trending Movies (Week)",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/trending/movie/week?api_key={{tmdb_key}}"
+          }
+        },
+        {
+          "name": "Top Rated Movies",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/movie/top_rated?api_key={{tmdb_key}}"
+          }
+        },
+        {
+          "name": "Now Playing",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/movie/now_playing?api_key={{tmdb_key}}"
+          }
+        },
+        {
+          "name": "Upcoming Movies",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/movie/upcoming?api_key={{tmdb_key}}"
+          }
+        },
+        {
+          "name": "Action Movies (Genre 28)",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/discover/movie?api_key={{tmdb_key}}&with_genres=28"
+          }
+        },
+        {
+          "name": "Horror Movies (Genre 27)",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/discover/movie?api_key={{tmdb_key}}&with_genres=27"
+          }
+        },
+        {
+          "name": "Movie Details + Credits + Videos",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/movie/550?api_key={{tmdb_key}}&append_to_response=credits,videos"
+          }
+        },
+        {
+          "name": "Movie Trailers Only",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/movie/550/videos?api_key={{tmdb_key}}"
+          }
+        },
+        {
+          "name": "Search Movies",
+          "request": {
+            "method": "GET",
+            "url": "{{tmdb_base_url}}/search/movie?api_key={{tmdb_key}}&query=inception"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StreamVault API",
+      "item": [
+        {
+          "name": "Register / Sync User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{firebase_id_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{api_base_url}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{firebase_id_token}}"
+              }
+            ],
+            "url": "{{api_base_url}}/api/user/profile"
+          }
+        },
+        {
+          "name": "Get My List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{firebase_id_token}}"
+              }
+            ],
+            "url": "{{api_base_url}}/api/mylist"
+          }
+        },
+        {
+          "name": "Add Fight Club to My List",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{firebase_id_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tmdbId\": 550,\n  \"title\": \"Fight Club\",\n  \"poster_path\": \"/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg\",\n  \"backdrop_path\": \"/hZkgoQYus5vegHoetLkCJzb17zJ.jpg\",\n  \"overview\": \"An insomniac office worker and a soap maker form an underground fight club.\",\n  \"release_date\": \"1999-10-15\",\n  \"vote_average\": 8.4,\n  \"genre_ids\": [18]\n}"
+            },
+            "url": "{{api_base_url}}/api/mylist"
+          }
+        },
+        {
+          "name": "Remove Fight Club from My List",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{firebase_id_token}}"
+              }
+            ],
+            "url": "{{api_base_url}}/api/mylist/550"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "tmdb_base_url",
+      "value": "https://api.themoviedb.org/3"
+    }
+  ]
+}

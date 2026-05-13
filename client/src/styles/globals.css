@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #141414;
+  --bg-secondary: #181818;
+  --bg-card: #2f2f2f;
+  --accent-red: #e50914;
+  --accent-red-hover: #f40612;
+  --text-primary: #ffffff;
+  --text-secondary: #808080;
+  --text-muted: #b3b3b3;
+  --overlay: rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #000;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #000;
+  color: var(--text-primary);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.search-shell {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-width: 1px;
+  height: 38px;
+  transition: width 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.hero {
+  min-height: 70vh;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-gradient {
+  min-height: 70vh;
+  background:
+    linear-gradient(90deg, rgba(20, 20, 20, 0.95) 0%, rgba(20, 20, 20, 0.64) 35%, rgba(20, 20, 20, 0.05) 78%),
+    linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 32%);
+}
+
+.hero-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 4px;
+  padding: 0 24px;
+  font-weight: 800;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-1px);
+}
+
+.movie-row {
+  position: relative;
+  animation: rowFadeIn 500ms ease both;
+}
+
+.row-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 0 20px 86px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.row-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-card {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-width: 46vw;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.movie-card:hover {
+  z-index: 20;
+  transform: scale(1.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+}
+
+.movie-card-panel {
+  pointer-events: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  min-height: 92px;
+  border-radius: 0 0 6px 6px;
+  background: #181818;
+  padding: 12px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.movie-card:hover .movie-card-panel {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 999px;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.icon-button:hover {
+  transform: scale(1.06);
+}
+
+.row-arrow {
+  position: absolute;
+  top: 0;
+  z-index: 40;
+  display: none;
+  height: calc(100% - 86px);
+  width: 48px;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.48);
+  color: white;
+}
+
+.movie-row:hover .row-arrow {
+  display: grid;
+}
+
+.signin-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  padding: 110px 20px 40px;
+}
+
+.poster-mosaic {
+  position: absolute;
+  inset: -28px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(120px, 1fr));
+  gap: 12px;
+  transform: rotate(-7deg) scale(1.1);
+  filter: blur(4px);
+  opacity: 0.8;
+}
+
+.poster-mosaic img {
+  width: 100%;
+  min-height: 210px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.signin-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+}
+
+.signin-card {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 520px);
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.9);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  padding: 42px clamp(24px, 5vw, 56px);
+}
+
+.auth-input {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: #333;
+  padding: 15px 20px;
+  color: white;
+  outline: none;
+}
+
+.auth-input::placeholder {
+  color: #a8a8a8;
+}
+
+.auth-input:focus {
+  border-color: #aaa;
+}
+
+.auth-button {
+  display: flex;
+  min-height: 52px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--accent-red);
+  color: white;
+  font-weight: 800;
+  transition: background-color 180ms ease;
+}
+
+.auth-button:hover:not(:disabled) {
+  background: var(--accent-red-hover);
+}
+
+.button-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  animation: spin 700ms linear infinite;
+}
+
+.animate-heroSlideIn {
+  animation: heroSlideIn 650ms ease both;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 24px;
+}
+
+.trailer-modal {
+  width: min(100%, 900px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #141414;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes rowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 640px) {
+  .movie-card {
+    min-width: 30vw;
+  }
+
+  .row-scroll {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .movie-card {
+    min-width: 16vw;
+  }
+}
+
+@media (max-width: 640px) {
+  .signin-card {
+    padding-top: 34px;
+  }
+
+  .poster-mosaic {
+    grid-template-columns: repeat(4, minmax(110px, 1fr));
+  }
+
+  .hero-gradient {
+    background:
+      linear-gradient(90deg, rgba(20, 20, 20, 0.95) 0%, rgba(20, 20, 20, 0.8) 80%),
+      linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 32%);
+  }
+}
